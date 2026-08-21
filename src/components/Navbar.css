@@ -1,0 +1,200 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.nav.is-scrolled {
+  background: var(--nav-bg);
+  border-bottom-color: var(--surface-border);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 4.5rem;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav__mark {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--accent-contrast);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  text-decoration: none;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.nav__link:hover {
+  color: var(--text);
+  background: var(--accent-wash);
+}
+
+.nav__link.is-active {
+  color: var(--text);
+}
+
+.nav__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.15rem;
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.nav__link--cta {
+  margin-left: var(--space-2xs);
+  border: 1px solid var(--surface-border);
+  color: var(--text);
+}
+
+.nav__link--cta:hover {
+  border-color: var(--accent);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.nav__burger {
+  display: none;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.nav__burger-bars,
+.nav__burger-bars::before,
+.nav__burger-bars::after {
+  display: block;
+  width: 1.05rem;
+  height: 1.6px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
+}
+
+.nav__burger-bars::before,
+.nav__burger-bars::after {
+  content: '';
+  position: relative;
+}
+
+.nav__burger-bars::before { top: -5px; }
+.nav__burger-bars::after { top: 3.4px; }
+
+.nav__burger-bars.is-open {
+  background: transparent;
+}
+
+.nav__burger-bars.is-open::before {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.nav__burger-bars.is-open::after {
+  transform: translateY(-3.4px) rotate(-45deg);
+}
+
+@media (max-width: 46rem) {
+  .nav__brand-text {
+    display: none;
+  }
+
+  .nav__burger {
+    display: grid;
+  }
+
+  .nav__menu {
+    position: absolute;
+    left: 1.2rem;
+    right: 1.2rem;
+    top: calc(100% + 0.4rem);
+    padding: var(--space-xs);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .nav__menu.is-open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  .nav__link {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--step-0);
+  }
+
+  .nav__link.is-active::after {
+    left: auto;
+    right: 0.9rem;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+
+  .nav__link--cta {
+    margin-left: 0;
+    text-align: center;
+  }
+}
