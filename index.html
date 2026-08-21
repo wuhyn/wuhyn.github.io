@@ -2,19 +2,54 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet"> -->
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap" rel="stylesheet"> -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+
+    <title>Hong Ng — Software Engineer</title>
+    <meta
+      name="description"
+      content="Hong Ng is a software engineer in Melbourne, Australia, building fast, accessible interfaces for the web."
+    />
+    <meta name="author" content="Hong Ng" />
+    <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0c17" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://wuhyn.github.io/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hong Ng — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software engineer in Melbourne, Australia, building fast, accessible interfaces for the web."
+    />
+    <meta property="og:url" content="https://wuhyn.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Hong Ng — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software engineer in Melbourne, Australia, building fast, accessible interfaces for the web."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Apply the stored theme before first paint so dark mode never flashes white.
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {
+          /* Storage blocked — the media query still handles it. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
